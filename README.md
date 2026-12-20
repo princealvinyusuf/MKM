@@ -67,9 +67,9 @@ npm run preview
 
 Hasil perintah `npm run build` tersimpan di folder `dist/`. Proyek ini sudah menyertakan konfigurasi SPA fallback untuk berbagai penyedia static hosting gratis melalui HTTPS:
 
-- **Netlify**: Hubungkan repository atau unggah folder `dist/`. File `public/_redirects` otomatis disalin ke `dist/_redirects` agar semua rute client-side diarahkan ke `index.html`.
+- **Cloudflare Workers & Pages**: Build command `npm run build`, deploy command `npx wrangler deploy`. File `wrangler.jsonc` sudah mengatur `assets.directory = "./dist"` dan `not_found_handling = "single-page-application"` agar rute SPA berjalan tanpa error `_redirects`.
+- **Netlify**: Hubungkan repository; file `netlify.toml` sudah mengatur build command, folder `dist`, dan redirect SPA.
 - **Vercel**: Impor repository dengan build command `npm run build` dan output directory `dist`. File `vercel.json` sudah mengatur rewrite SPA.
-- **Cloudflare Pages**: Build command `npm run build`, output directory `dist`.
 - **GitHub Pages**: Script `scripts/postbuild.mjs` otomatis membuat `dist/404.html` sebagai fallback SPA. Jika di-deploy ke sub-path (mis. `username.github.io/repo/`), sesuaikan `base` di `vite.config.ts` dan `basename` pada `BrowserRouter`.
 
 ---
